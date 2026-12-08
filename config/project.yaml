@@ -1,0 +1,61 @@
+# ResearchOS project profile.
+# Initialized/refreshed by `research import` (reads manuscript/originals + chapters).
+# Do not invent missing details. Fields left empty are populated from the manuscript
+# or confirmed with the researcher.
+
+project:
+  title: "IntelliDots: AI-Assisted LMS with Adaptive Braille Delivery Through Affordable 3D-Printed Hardware"
+  research_type: "capstone proposal"   # capstone proposition; proposal stage (no completed experiments)
+  institution: "College of Computer Studies, University of Cebu"
+  citation_style: "apa7"               # default APA 7 unless institution specifies otherwise
+  current_stage: "initial_proposal"    # one of:
+                                       # initial_proposal | research_proposal_defense |
+                                       # prototype_development | data_collection |
+                                       # results_analysis | final_manuscript | final_defense
+  chapter_structure: [front-matter, review-of-related-literature-and-studies, research-methodology]
+  team:
+    - "Ernest Fred M. Cativo"
+    - "Harrison S. Heyrosa"
+    - "Jon Dhale F. Maglasang"
+    - "Joshua Gregory D. Mercado"
+    - "Moses Zachary F. Sabido"
+  adviser: "Ms. Marijoy M. Yaun"
+  manuscript_date: "November 2026"
+  institutional_requirements: {}        # from the institution (empty = not provided)
+  objectives: []                        # populate from manuscript / researcher
+  evaluation_criteria: []
+  approved_terminology: {}
+  research_constraints:
+
+stages:
+  initial_proposal:
+    evaluation_rules:
+      - "Do not demand completed experiments."
+      - "Present proposed functionality as a proposal, never as an achieved result."
+      - "Assess scope feasibility and problem/gap justification, not evidence from data not yet collected."
+  research_proposal_defense:
+    evaluation_rules:
+      - "Assess methodology soundness, feasibility, and defense readiness."
+      - "Gate: research_problem_gap, methodology, scope_limitations."
+  prototype_development:
+    evaluation_rules:
+      - "Assess technical feasibility against proposed architecture."
+      - "Distinguish implemented vs. planned features."
+  data_collection:
+    evaluation_rules:
+      - "Assess instrument validity/reliability and evidence sufficiency."
+  results_analysis:
+    evaluation_rules:
+      - "Assess statistical/analytical correctness, conflicting numerical values."
+  final_manuscript:
+    evaluation_rules:
+      - "Full standard/defense gates; cross-chapter alignment mandatory."
+  final_defense:
+    evaluation_rules:
+      - "Full defense simulation, claim-to-evidence verification, readiness report."
+
+# Import provenance: set by `research import`.
+import:
+  source: "IntelliDots - Manuscript - Original.pdf"
+  api_style: "[Unfilled by import: APA7 default]"
+  warnings: []

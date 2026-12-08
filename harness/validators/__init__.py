@@ -1,0 +1,1 @@
+"""Layer A deterministic validation (inexpensive local checks before AI calls)."""

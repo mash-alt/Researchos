@@ -1,0 +1,43 @@
+# ResearchOS cost & token budgets.
+# These are LOCAL SAFETY BUDGETS, not guarantees of provider billing. The Command
+# Code GOAT plan tracks a SHARED monthly/5h/weekly credit pool (config/models.yaml),
+# so budgets here bound how much a single ResearchOS run may spend.
+
+budgets:
+  max_parallel_requests: 2          # bounded parallelism for API calls
+  max_review_revision_cycles: 2     # max review→revision iterations per section
+  default_evaluation_mode: standard # STANDARD | fast | defense
+
+  paid_budget_routine_usd: 0.10     # default paid API budget for a routine run
+  paid_budget_defense_usd: 0.50     # default paid API budget for a defense run
+
+  # If the cost of a planned run cannot be estimated reliably, or exceeds the
+  # run's budget by more than this factor, require explicit approval before running.
+  require_approval_over_budget_factor: 1.5
+  require_approval_when_unestimable: true
+
+  # Per-task token limits (context budget guarding; larger context only when truly needed).
+  token_limits:
+    summary_excerpt_chars: 6000       # targeted section excerpts, not whole manuscripts
+    reviewer_context_chars: 40000
+    evidence_excerpt_chars: 2000
+    max_input_tokens_per_call: 200000
+    max_output_tokens_per_call: 8192
+
+  # File-hash content-aware caching
+  caching:
+    enabled: true
+    cache_dir: ../cache
+    model_specific: true            # cache key includes model id
+    ttl_hours: 168                  # 7 days
+    hash_algorithm: sha256
+
+  # Free-model-first
+  free_model_first: true
+  never_silent_paid_fallback: true  # never auto-fall back from failed free to paid
+  never_silent_price_upgrade: true  # never silently switch to a more expensive model
+
+usage_log:
+  enabled: true
+  log_dir: ../logs
+  fields: [timestamp, task, model, input_tokens, output_tokens, est_cost_usd, cached, ok]

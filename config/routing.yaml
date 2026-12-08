@@ -1,0 +1,124 @@
+# ResearchOS task routing.
+# Maps research task categories to model pools. These assignments are HYPOTHESES;
+# update based on evidence from `research models benchmark` (see benchmark_evidence)
+# and confirm with `research doctor` against the live catalog.
+
+router:
+  free_first: true          # perform simple tasks on free models before any paid call
+  require_approval_for_paid_fallback: true   # never silently fall back paid→paid or free→paid
+  require_approval_for: [defense, benchmark, review-all]   # expensive workflows
+
+  # How many reviewer calls each evaluation mode spends (see evaluation.yaml)
+  profiles:
+    fast:     { reviewers: 0, free_precheck: true, max_paid_reviewers: 1 }
+    standard: { reviewers: 2, free_precheck: true, max_paid_reviewers: 2 }
+    defense:  { reviewers: 4, free_precheck: true, max_paid_reviewers: 4 }
+
+  tasks:
+    # --- Free-model-first (simple, cheap, deterministic-friendly) ---
+    document-classification:
+      pool: [recursive/flint-v1.1:free, stealth/glyph-cluster:free, stealth/tinsel-alpha:free]
+      fallback: []
+      cost: free
+    metadata-extraction:
+      pool: [recursive/flint-v1.1:free, stealth/glyph-cluster:free]
+      fallback: []
+      cost: free
+    summarization:
+      pool: [recursive/flint-v1.1:free, subquadratic/subq-savant-1.4]
+      fallback: []
+      cost: free
+    formatting:
+      pool: [stealth/tinsel-alpha:free, recursive/flint-v1.1:free]
+      fallback: []
+      cost: free
+    preliminary-review:
+      pool: [reflection/beam-contributor:free, recursive/flint-v1.1:free]
+      fallback: []
+      cost: free
+
+    # --- Primary orchestration & reasoning ---
+    primary-orchestration:
+      pool: [deepseek/deepseek-v4.1-flash]
+      fallback: [deepseek/deepseek-v4.1-flash-fast, z-ai/glm-5.3-flash]
+      cost: paid
+    research-reasoning:
+      pool: [deepseek/deepseek-v4.1-flash]
+      fallback: [z-ai/glm-5.3-flash]
+      cost: paid
+    cross-chapter-alignment:
+      pool: [deepseek/deepseek-v4.1-flash]
+      fallback: [z-ai/glm-5.3-flash]
+      cost: paid
+    complex-methodology:
+      pool: [deepseek/deepseek-v4.1-flash]
+      fallback: [z-ai/glm-5.3-flash]
+      cost: paid
+
+    # Literature & methodology
+    literature-synthesis:
+      pool: [z-ai/glm-5.3-flash]
+      fallback: [deepseek/deepseek-v4.1-flash]
+      cost: paid
+    research-methodology:
+      pool: [z-ai/glm-5.3-flash]
+      fallback: [deepseek/deepseek-v4.1-flash]
+      cost: paid
+    evidence-evaluation:
+      pool: [z-ai/glm-5.3-flash]
+      fallback: [deepseek/deepseek-v4.1-flash]
+      cost: paid
+
+    # Writing
+    academic-writing:
+      pool: [inclusionai/ling-3.1-flash]
+      fallback: [inclusionai/ling-3.1-flash-1019, z-ai/glm-5.3-flash]
+      cost: paid
+    manuscript-restructuring:
+      pool: [inclusionai/ling-3.1-flash]
+      fallback: [inclusionai/ling-3.1-flash-1019]
+      cost: paid
+    clarity-refinement:
+      pool: [inclusionai/ling-3.1-flash]
+      fallback: [z-ai/glm-5.3-flash]
+      cost: paid
+
+    # Technical
+    technical-feasibility:
+      pool: [Qwen/Qwen3.8-27B]
+      fallback: [qwen/qwen3.8-flash]
+      cost: paid
+    architecture-review:
+      pool: [Qwen/Qwen3.8-27B]
+      fallback: [qwen/qwen3.8-flash]
+      cost: paid
+    technical-doc-verification:
+      pool: [Qwen/Qwen3.8-27B]
+      fallback: [deepseek/deepseek-v4.1-flash]
+      cost: paid
+
+    # Adversarial / defense
+    adversarial-review:
+      pool: [tencent/hy3-paid]
+      fallback: [qwen/qwen3.8-27b]
+      cost: paid
+    critical-review:
+      pool: [tencent/hy3-paid]
+      fallback: [deepseek/deepseek-v4.1-flash]
+      cost: paid
+    defense-simulation:
+      pool: [tencent/hy3-paid]
+      fallback: [qwen/qwen3.8-27b]
+      cost: paid
+
+benchmark_evidence:
+  # Populated by `research models benchmark`. Fields compare models on the same
+  # research tasks: factual_accuracy, citation_accuracy, unsupported_assertions,
+  # logical_reasoning, methodological_understanding, critical_thinking,
+  # academic_writing, instruction_following, structured_output_reliability,
+  # latency_ms, input_tokens, output_tokens, estimated_cost_usd.
+  models: {}
+  last_updated: null
+  notes: >
+    Routing decisions are updated from benchmark evidence, not from a model being
+    the largest or most expensive. Never assume the biggest model is the best.

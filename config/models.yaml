@@ -1,0 +1,181 @@
+# ResearchOS model registry.
+# Model IDs, context windows and endpoints verified against the LIVE provider
+# catalog (https://api.commandcode.ai/provider/v1/models) on 2026-12-08 using the
+# installed Command Code CLI v1.88.0. Do not guess identifiers.
+#
+# Per-token input/output pricing for the Command Code GOAT plan uses the DOCUMENTED
+# "boosted usage" credit values; per-token METRICS are estimates to be refined by
+# `research models benchmark` and `research doctor`. Run everything through budgets.yaml.
+
+plan:
+  name: GOAT
+  monthly_credits_usd: 100
+  monthly_requests_est: 75000
+  rolling_5h_limit_usd: 20
+  rolling_weekly_limit_usd: 50
+  window_mode: credit_value # shared pool; NOT independent per-model balances
+  notes: >
+    Usage windows are measured in credit value, not request count. Budgets in this
+    file are LOCAL SAFETY BUDGETS, not a guarantee of provider billing.
+
+models:
+  - id: deepseek/deepseek-v4.1-flash
+    display_name: DeepSeek V4.1 Flash
+    availability: available
+    endpoints: [/chat/completions, /responses, /messages]
+    context_window: 1000000
+    input_price_per_1m: 0.0     # ESTIMATE; GOAT "boosted usage" deal ($100 GOAT)
+    output_price_per_1m: 0.0    # ESTIMATE
+    classification: paid
+    preferred_tasks: [primary-orchestration, research-reasoning, cross-chapter-alignment, complex-methodology]
+    benchmark: {}               # filled by `research models benchmark`
+    fallback: [deepseek/deepseek-v4.1-flash-fast, z-ai/glm-5.3-flash]
+    max_output_budget_usd: 0.05
+    privacy: standard
+    default: true
+
+  - id: z-ai/glm-5.3-flash
+    display_name: GLM-5.3 Flash
+    availability: available
+    endpoints: [/chat/completions, /messages]
+    context_window: 1048576
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: paid
+    preferred_tasks: [literature-synthesis, research-methodology, evidence-evaluation]
+    benchmark: {}
+    fallback: [zai-org/glm-5.2, deepseek/deepseek-v4.1-flash]
+    max_output_budget_usd: 0.05
+    privacy: standard
+
+  - id: inclusionai/ling-3.1-flash
+    display_name: Ling 3.1 Flash
+    availability: available
+    endpoints: [/chat/completions]
+    context_window: 262144
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: paid
+    preferred_tasks: [academic-writing, manuscript-restructuring, clarity-refinement]
+    benchmark: {}
+    fallback: [inclusionai/ling-3.1-flash-1019, z-ai/glm-5.3-flash]
+    max_output_budget_usd: 0.05
+    privacy: standard
+
+  - id: inclusionai/ling-3.1-flash-1019
+    display_name: Ling 3.1 Flash 1019
+    availability: available
+    endpoints: [/chat/completions]
+    context_window: 1000000
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: paid
+    preferred_tasks: [academic-writing, manuscript-restructuring]
+    benchmark: {}
+    fallback: [inclusionai/ling-3.1-flash]
+    max_output_budget_usd: 0.05
+    privacy: standard
+
+  - id: Qwen/Qwen3.8-27B
+    display_name: Qwen 3.8 27B
+    availability: available
+    endpoints: [/chat/completions, /responses]
+    context_window: 262144
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: paid
+    preferred_tasks: [technical-feasibility, architecture-review, technical-doc-verification]
+    benchmark: {}
+    fallback: [qwen/qwen3.8-flash, deepseek/deepseek-v4.1-flash]
+    max_output_budget_usd: 0.05
+    privacy: standard
+
+  - id: tencent/hy3-paid
+    display_name: Tencent Hy3
+    availability: available
+    endpoints: [/chat/completions, /responses]
+    context_window: 262144
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: paid
+    preferred_tasks: [adversarial-review, critical-review, defense-simulation]
+    benchmark: {}
+    fallback: [qwen/qwen3.8-27b, z-ai/glm-5.3-flash]
+    max_output_budget_usd: 0.05
+    privacy: standard
+
+  # ── Free models (classification/metadata/summarization/formatting/preliminary) ──
+  - id: recursive/flint-v1.1:free
+    display_name: Flint 1.1 (free)
+    availability: available
+    endpoints: [/chat/completions, /responses]
+    context_window: 262144
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: free
+    request_cap_per_day: 1000
+    preferred_tasks: [classification, metadata-extraction, summarization, formatting]
+    benchmark: {}
+    fallback: []
+    max_output_budget_usd: 0.0
+    privacy: standard
+
+  - id: reflection/beam-contributor:free
+    display_name: Beam 1.0 Contributor (free)
+    availability: available
+    endpoints: [/chat/completions, /responses]
+    context_window: 1048576
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: free
+    request_cap_per_day: 1000
+    preferred_tasks: [reasoning, preliminary-review]
+    benchmark: {}
+    fallback: []
+    max_output_budget_usd: 0.0
+    privacy: standard
+
+  - id: stealth/glyph-cluster:free
+    display_name: Glyph Cluster (free)
+    availability: available
+    endpoints: [/chat/completions, /responses]
+    context_window: 256000
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: free
+    request_cap_per_day: 1000
+    preferred_tasks: [classification, metadata-extraction, summarization]
+    benchmark: {}
+    fallback: []
+    max_output_budget_usd: 0.0
+    privacy: standard
+
+  - id: stealth/tinsel-alpha:free
+    display_name: Tinsel Alpha (free)
+    availability: available
+    endpoints: [/chat/completions, /responses]
+    context_window: 1048576
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: free
+    request_cap_per_day: null   # documented: no daily request limit
+    preferred_tasks: [focused-edits, classification, formatting]
+    benchmark: {}
+    fallback: []
+    max_output_budget_usd: 0.0
+    privacy: standard
+
+  - id: subquadratic/subq-savant-1.4
+    display_name: SubQ Savant 1.4 (free)
+    availability: available
+    endpoints: [/chat/completions, /responses]
+    context_window: 4194304
+    input_price_per_1m: 0.0
+    output_price_per_1m: 0.0
+    classification: free
+    request_cap_per_day: 1000
+    preferred_tasks: [long-context-reasoning, summarization, literature-synthesis-bulk]
+    benchmark: {}
+    fallback: []
+    max_output_budget_usd: 0.0
+    privacy: standard

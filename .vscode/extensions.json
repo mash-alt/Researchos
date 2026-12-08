@@ -1,0 +1,14 @@
+{
+  // Recommended VS Code extensions for ResearchOS. Only necessary tools are listed.
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "charliermarsh.ruff",
+    "yzhang.markdown-all-in-one",
+    "davidanson.vscode-markdownlint",
+    "eamodio.gitlens",
+    "redhat.vscode-yaml",
+    "valentjn.vscode-ltex"
+  ],
+  "unwantedRecommendations": []
+}

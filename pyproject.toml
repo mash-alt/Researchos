@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "researchos"
+version = "0.1.0"
+description = "Local-first multi-model academic research workspace powered by Command Code."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "ResearchOS" }]
+keywords = ["research", "academic", "citation", "review", "harness", "command-code"]
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "typer>=0.12",
+    "rich>=13.7",
+    "PyYAML>=6.0",
+    # Optional academic source clients used by the MCP research server:
+    # "mcp[cli]>=1.2",          # official MCP Python SDK (stdio transport)
+    # "pymupdf>=1.24",          # PDF text extraction
+    # "python-docx>=1.1",       # DOCX reading
+]
+
+[project.optional-dependencies]
+mcp = ["mcp[cli]>=1.2"]
+pdf = ["pymupdf>=1.24"]
+docx = ["python-docx>=1.1"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+research = "harness.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["harness*", "mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]

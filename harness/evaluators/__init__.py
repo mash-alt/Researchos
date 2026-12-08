@@ -1,0 +1,1 @@
+"""Layer B AI-assisted evaluation + explicit quality gates with rubrics."""

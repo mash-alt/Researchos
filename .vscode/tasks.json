@@ -1,0 +1,114 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ResearchOS: Initialize",
+      "type": "shell",
+      "command": "python -m harness.cli init",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "ResearchOS: Check environment",
+      "type": "shell",
+      "command": "python -m harness.cli doctor",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Discover models",
+      "type": "shell",
+      "command": "cmdc --list-models",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Test provider API",
+      "type": "shell",
+      "command": "python -m harness.cli doctor",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Test MCP integrations",
+      "type": "shell",
+      "command": "cmdc mcp list",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Import manuscript",
+      "type": "shell",
+      "command": "python -m harness.cli import_manuscript",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Search literature",
+      "type": "shell",
+      "command": "python -m harness.cli search",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Verify citations",
+      "type": "shell",
+      "command": "python -m harness.cli citations verify",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Run fast evaluation",
+      "type": "shell",
+      "command": "python -m harness.cli review all --mode fast --dry-run",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Run standard evaluation",
+      "type": "shell",
+      "command": "python -m harness.cli review all --mode standard --dry-run",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Run defense evaluation",
+      "type": "shell",
+      "command": "python -m harness.cli review all --mode defense --dry-run",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Check chapter alignment",
+      "type": "shell",
+      "command": "python -m harness.cli alignment",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Review methodology",
+      "type": "shell",
+      "command": "python -m harness.cli methodology",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Generate defense questions",
+      "type": "shell",
+      "command": "python -m harness.cli defense questions",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Start mock defense",
+      "type": "shell",
+      "command": "python -m harness.cli defense mock",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Benchmark models",
+      "type": "shell",
+      "command": "python -m harness.cli models benchmark",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Research status report",
+      "type": "shell",
+      "command": "python -m harness.cli report",
+      "problemMatcher": []
+    },
+    {
+      "label": "ResearchOS: Display API usage",
+      "type": "shell",
+      "command": "python -m harness.cli usage",
+      "problemMatcher": []
+    }
+  ]
+}

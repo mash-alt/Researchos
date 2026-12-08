@@ -1,0 +1,32 @@
+{
+  "$schema": "https://commandcode.ai/schemas/settings.schema.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "write|edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \".commandcode/hooks/pre_edit_guard.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write|edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \".commandcode/hooks/invalidate_stale_reviews.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "skills": [
+    "./.commandcode/skills"
+  ]
+}

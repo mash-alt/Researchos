@@ -1,0 +1,19 @@
+{
+  // Project-scoped VS Code settings for ResearchOS (never modify global settings).
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests"],
+  "markdownlint.config": {
+    "MD013": false, // long lines allowed in manuscript markdown
+    "MD024": false
+  },
+  "files.exclude": {
+    "__pycache__": true,
+    "**/.pytest_cache": true
+  },
+  "cSpell.words": []
+}

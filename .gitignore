@@ -1,0 +1,56 @@
+# ── Secrets ────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Python ─────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# ── Manuscript source files (authoritative originals are never committed as
+#    working copies; keep them private) ────────────────────────────────────
+manuscript/originals/*
+!manuscript/originals/.gitkeep
+# Manuscript working copies stay local.
+
+# ── Local runtime data / artifacts ─────────────────────────────────────────
+data/*
+!data/.gitkeep
+cache/*
+!cache/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Command Code local MCP scope (private per-project)
+~/.commandcode/projects/**/mcp.json
+
+# ── OS / editor noise ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+
+# ── Large literature files (PDFs stay out of git; keep in literature/papers or your Zotero library) ──
+literature/papers/*
+!literature/papers/.gitkeep
+# Keep unpublished manuscript content local.
+manuscript/chapters/*
+!manuscript/chapters/README.md
+manuscript/figures/*
+!manuscript/figures/.gitkeep
+manuscript/tables/*
+!manuscript/tables/.gitkeep

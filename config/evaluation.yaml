@@ -1,0 +1,103 @@
+# ResearchOS evaluation profiles, severity, and quality gates.
+
+severity:
+  - Critical      # fabricated citation, unsupported central claim, retracted source used as fact
+  - Major         # contradicts evidence, invalid DOI, method unrelated to objective
+  - Moderate      # overgeneralization, missing mandatory requirement
+  - Minor         # formatting, inconsistent terminology, minor mismatch
+  - Suggestion    # optional improvement
+
+profiles:
+  fast:
+    description: Routine editing of changed sections.
+    deterministic: true
+    free_precheck: true
+    reviewer_count: 0
+    max_paid_reviewers: 1
+    reviewers: []
+    evidence_verification: true
+    consolidated: false
+    defense_simulation: false
+  standard:
+    description: Chapter revisions. Two independent specialist reviewers.
+    deterministic: true
+    free_precheck: true
+    reviewer_count: 2
+    max_paid_reviewers: 2
+    reviewers: [methodology-reviewer, critical-reviewer]
+    evidence_verification: true
+    consolidated: true
+    defense_simulation: false
+  defense:
+    description: Full adversarial multi-model review + defense simulation.
+    deterministic: true
+    free_precheck: true
+    reviewer_count: 4
+    max_paid_reviewers: 4
+    reviewers: [methodology-reviewer, technical-evaluator, critical-reviewer, defense-panelist]
+    evidence_verification: true
+    consolidated: true
+    defense_simulation: true
+    chapter_alignment_check: true
+
+review_pipeline:
+  first_round_independent: true   # do not show reviewers each other's conclusions
+  max_rounds: 2
+  agreement_is_not_truth: true    # do not auto-accept a finding because most models agree
+  resolve_by: [evidence, institutional_requirements, research_constraints, human_judgment]
+
+finding_required_fields:
+  - finding_id
+  - model
+  - section
+  - passage
+  - severity
+  - category
+  - explanation
+  - evidence
+  - confidence
+  - recommended_correction
+  - defense_impact
+  - status
+
+quality_gates:
+  - gate: research_problem_gap
+    label: Research problem and gap
+    mandatory_pass: true
+  - gate: objectives_research_questions
+    label: Objectives and research questions
+    mandatory_pass: true
+  - gate: literature_evidence
+    label: Literature and evidence
+    mandatory_pass: true     # fails on fabricated citations / unsupported central claims
+  - gate: theoretical_conceptual_framework
+    label: Theoretical and conceptual framework
+    mandatory_pass: false
+  - gate: methodology
+    label: Methodology
+    mandatory_pass: true
+  - gate: technical_feasibility
+    label: Technical feasibility
+    mandatory_pass: true
+  - gate: scope_limitations
+    label: Scope and limitations
+    mandatory_pass: true
+  - gate: academic_integrity
+    label: Academic integrity
+    mandatory_pass: true
+  - gate: cross_chapter_alignment
+    label: Cross-chapter alignment
+    mandatory_pass: true
+  - gate: defense_readiness
+    label: Research defense readiness
+    mandatory_pass: true
+
+gate_statuses: [PASS, WARNING, FAIL, NOT_EVALUATED]
+
+# A section cannot receive unrestricted PASS with unresolved Critical findings,
+# fabricated citations, unsupported central claims, or missing mandatory requirements.
+pass_requires:
+  no_unresolved_critical: true
+  no_fabricated_citations: true
+  no_unsupported_central_claims: true
+  no_missing_mandatory_requirements: true

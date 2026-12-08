@@ -1,0 +1,1 @@
+"""Prompt templates for reviewers and defense panelists (kept small; progressive disclosure)."""

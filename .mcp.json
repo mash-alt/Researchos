@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "researchos-local": {
+      "transport": "stdio",
+      "enabled": true,
+      "command": "python",
+      "args": ["-m", "mcp.research_server.server"],
+      "env": {
+        "RESEARCHOS_ROOT": "${RESEARCHOS_ROOT:-./}",
+        "CMD_API_BASE_URL": "$CMD_API_BASE_URL",
+        "ZOTERO_API_KEY": "$ZOTERO_API_KEY",
+        "ZOTERO_USER_ID": "$ZOTERO_USER_ID"
+      }
+    }
+  }
+}

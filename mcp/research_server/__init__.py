@@ -1,0 +1,1 @@
+"""Local research MCP server (read-only tools)."""

@@ -1,0 +1,1 @@
+"""Persistent storage: SQLite evidence registry, JSON/CSV exports, research memory."""
